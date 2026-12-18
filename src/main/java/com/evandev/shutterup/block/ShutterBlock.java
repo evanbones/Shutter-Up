@@ -24,11 +24,15 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -287,6 +291,30 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
         }
 
         return state.setValue(BLOCKED_LEFT, blockedLeft).setValue(BLOCKED_RIGHT, blockedRight);
+    }
+
+    @Nullable
+    public static BlockHitResult clipOpenLeaves(BlockGetter level, Vec3 start, Vec3 end) {
+        Set<BlockPos> seen = new HashSet<>();
+        BlockHitResult[] best = {null};
+        double[] bestDistance = {Double.MAX_VALUE};
+        BlockGetter.traverseBlocks(start, end, null, (context, pos) -> {
+            for (Direction direction : Direction.values()) {
+                BlockPos shutterPos = pos.relative(direction);
+                if (!seen.add(shutterPos)) continue;
+                BlockState state = level.getBlockState(shutterPos);
+                if (!(state.getBlock() instanceof ShutterBlock) || !state.getValue(OPEN)) continue;
+                BlockHitResult hit = state.getShape(level, shutterPos).clip(start, end, shutterPos);
+                if (hit == null) continue;
+                double distance = hit.getLocation().distanceToSqr(start);
+                if (distance < bestDistance[0]) {
+                    bestDistance[0] = distance;
+                    best[0] = hit;
+                }
+            }
+            return null;
+        }, context -> null);
+        return best[0];
     }
 
     public void updateDiagonalNeighbors(Level level, BlockPos pos, BlockState state) {

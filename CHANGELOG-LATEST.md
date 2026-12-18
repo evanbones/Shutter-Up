@@ -1,1 +1,3 @@
-- Backported recent 1.21 changes to 1.20.
+### Fixed
+
+- Fixed the outer half of an open shutter not being selectable when looking at it from the side.
