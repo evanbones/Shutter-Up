@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "shutterup:oxidized_copper_shutter",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "shutterup:waxed_oxidized_copper_shutter"
+  }
+}

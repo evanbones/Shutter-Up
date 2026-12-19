@@ -12,8 +12,17 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 //?} else
 //import net.minecraft.data.recipes.FinishedRecipe;
+//? if >=26.1 {
+//import net.minecraft.data.recipes.RecipeProvider;
+//?} else {
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+//?}
+//? if >=26.3 {
+/*import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
+*///?}
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
@@ -23,7 +32,63 @@ import java.util.concurrent.CompletableFuture;
 //import java.util.function.Consumer;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
-    //? if >=1.21 {
+    //? if >=26.1 {
+    /*public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        super(output, registriesFuture);
+    }
+
+    @Override
+    //? if >=26.3 {
+    /^protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
+    ^///?} else {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput exporter) {
+        return new RecipeProvider(registries, exporter) {
+    //?}
+            @Override
+            public void buildRecipes() {
+                ModRegistry.ITEMS.forEach((name, itemSupplier) -> {
+                    if (name.contains("waxed_")) {
+                        Item unwaxedItem = ModRegistry.ITEMS.get(name.replace("waxed_", "")).get();
+                        shapeless(RecipeCategory.DECORATIONS, itemSupplier.get())
+                                .requires(unwaxedItem)
+                                .requires(Items.HONEYCOMB)
+                                .unlockedBy("has_honeycomb", has(Items.HONEYCOMB))
+                                .save(output);
+                    } else if (name.equals("iron_shutter")) {
+                        shaped(RecipeCategory.DECORATIONS, itemSupplier.get(), 2)
+                                .pattern("P P")
+                                .define('P', Items.IRON_INGOT)
+                                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                                .save(output);
+                    } else if (name.equals("copper_shutter")) {
+                        shaped(RecipeCategory.DECORATIONS, itemSupplier.get(), 2)
+                                .pattern("P P")
+                                .define('P', Items.COPPER_INGOT)
+                                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                                .save(output);
+                    } else {
+                        Item plankItem = BuiltInRegistries.ITEM.getValue(Constants.location("minecraft", name.replace("_shutter", "_planks")));
+
+                        if (plankItem != Items.AIR) {
+                            shaped(RecipeCategory.DECORATIONS, itemSupplier.get(), 4)
+                                    .pattern("P P")
+                                    .pattern("P P")
+                                    .define('P', plankItem)
+                                    .unlockedBy("has_planks", has(plankItem))
+                                    .save(output);
+                        }
+                    }
+                });
+            }
+        };
+    }
+
+    @Override
+    public String getName() {
+        return "ShutterUp Recipes";
+    }
+    *///?} else if >=1.21 {
     public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
@@ -38,6 +103,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     @Override
     public void buildRecipes(Consumer<FinishedRecipe> exporter) {
     *///?}
+    //? if <26.1 {
         ModRegistry.ITEMS.forEach((name, itemSupplier) -> {
             if (name.contains("waxed_")) {
                 String unwaxedName = name.replace("waxed_", "");
@@ -76,5 +142,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             }
         });
     }
+    //?}
 }
 //?}

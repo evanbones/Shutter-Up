@@ -1,8 +1,10 @@
 package com.evandev.shutterup;
 
 import com.evandev.shutterup.block.ShutterBlock;
+//? if everycomp && <26.1 {
 import com.evandev.shutterup.compat.ShutterUpEveryCompat;
 import net.mehvahdjukaar.every_compat.api.EveryCompatAPI;
+//?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -15,9 +17,11 @@ import net.minecraft.world.phys.BlockHitResult;
 public class CommonClass {
 
     public static void init() {
+        //? if everycomp && <26.1 {
         if (Platform.isModLoaded("everycomp")) {
             EveryCompatRegistry.register();
         }
+        //?}
     }
 
     public static InteractionResult onRightClickBlock(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {
@@ -43,7 +47,11 @@ public class CommonClass {
 
         boolean isInteractive = level.getBlockEntity(clickedPos) != null || clickedState.getMenuProvider(level, clickedPos) != null;
 
-        if (!clickedState.isSolidRender(level, clickedPos) && !isInteractive) {
+        //? if >=26.1 {
+        //boolean solid = clickedState.isSolidRender();
+        //?} else
+        boolean solid = clickedState.isSolidRender(level, clickedPos);
+        if (!solid && !isInteractive) {
             BlockPos behindPos = clickedPos.relative(clickedFace.getOpposite());
             BlockState behindState = level.getBlockState(behindPos);
 
@@ -60,9 +68,11 @@ public class CommonClass {
         return InteractionResult.PASS;
     }
 
+    //? if everycomp && <26.1 {
     private static class EveryCompatRegistry {
         static void register() {
             EveryCompatAPI.registerModule(new ShutterUpEveryCompat());
         }
     }
+    //?}
 }

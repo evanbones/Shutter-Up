@@ -5,11 +5,14 @@ plugins {
 }
 
 val minecraft = stonecutter.current.version
+val mcVersion = prop("deps.minecraft")
 val loader = "neoforge"
 
 fun prop(name: String) = project.property(name) as String
 
-for (overlay in listOf("generated/$minecraft", "overlays/$minecraft", "overlays/${stonecutter.current.project}")) {
+val overlays = listOf("generated/$minecraft", "overlays/$minecraft", "overlays/${stonecutter.current.project}") +
+    if (stonecutter.eval(minecraft, ">=26.1")) listOf("overlays/neoforge-26") else emptyList()
+for (overlay in overlays) {
     rootProject.file("src/main/$overlay").takeIf { it.isDirectory }?.let { sourceSets.main { resources.srcDir(it) } }
 }
 
@@ -24,12 +27,13 @@ repositories {
         filter { includeGroup("maven.modrinth") }
     }
     maven("https://maven.terraformersmc.com/") { name = "TerraformersMC" }
+    maven("https://maven.cassian.cc/") { name = "Cassian's Maven" }
 }
 
 neoForge {
     version = prop("deps.neoforge")
 
-    parchment {
+    if (stonecutter.eval(minecraft, "<26")) parchment {
         minecraftVersion = minecraft
         mappingsVersion = prop("deps.parchment")
     }
@@ -57,12 +61,13 @@ neoForge {
 dependencies {
     compileOnly("org.jetbrains:annotations:26.0.2-1")
 
-    // Every Compat
-    implementation("maven.modrinth:moonlight:${prop("deps.moonlight")}-neoforge")
-    implementation("maven.modrinth:every-compat:${prop("deps.every_compat")}-neoforge")
+    if (hasProperty("deps.every_compat")) {
+        implementation("maven.modrinth:moonlight:${prop("deps.moonlight")}")
+        implementation("maven.modrinth:every-compat:${prop("deps.every_compat")}")
+    }
 
-    // EMI
-    runtimeOnly("dev.emi:emi-neoforge:${prop("deps.emi")}")
+    if (hasProperty("deps.emi")) runtimeOnly("dev.emi:emi-neoforge:${prop("deps.emi")}")
+    if (hasProperty("deps.rrv")) runtimeOnly("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${prop("deps.rrv")}")
 }
 
 val javaVer = prop("deps.java_version").toInt()
@@ -81,7 +86,7 @@ tasks {
         val props = mapOf(
             "version" to project.version,
             "group" to project.group,
-            "minecraft_version" to minecraft,
+            "minecraft_version" to mcVersion,
             "minecraft_version_range" to prop("mod.mc_dep_forgelike"),
             "neoforge_version" to prop("deps.neoforge"),
             "neoforge_loader_version_range" to prop("deps.neoforge_loader_version_range"),
@@ -93,6 +98,8 @@ tasks {
             "credits" to prop("mod.credits"),
             "java_version" to javaVer,
             "pack_format" to prop("mod.pack_format"),
+            "pack_min_format" to (project.findProperty("mod.pack_min_format") ?: prop("mod.pack_format")),
+            "logo_key" to if (stonecutter.eval(minecraft, ">=26.4")) "iconFile" else "logoFile",
         )
         inputs.properties(props)
 
@@ -119,7 +126,7 @@ tasks {
             "Implementation-Title" to loader,
             "Implementation-Version" to archiveVersion,
             "Implementation-Vendor" to prop("mod.author"),
-            "Built-On-Minecraft" to minecraft,
+            "Built-On-Minecraft" to mcVersion,
         )
     }
 
@@ -154,7 +161,7 @@ publishMods {
     curseforge {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
         projectId = prop("publish.curseforge")
-        minecraftVersions.add(minecraft)
+        minecraftVersions.add(mcVersion)
         client = true
         server = true
 
@@ -165,7 +172,7 @@ publishMods {
     modrinth {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = prop("publish.modrinth")
-        minecraftVersions.add(minecraft)
+        minecraftVersions.add(mcVersion)
 
         optional("every-compat")
         optional("vanillabackport")

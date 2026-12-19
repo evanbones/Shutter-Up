@@ -1,0 +1,7 @@
+{
+  "values": {
+    "shutterup:copper_shutter": { "next_oxidation_stage": "shutterup:exposed_copper_shutter" },
+    "shutterup:exposed_copper_shutter": { "next_oxidation_stage": "shutterup:weathered_copper_shutter" },
+    "shutterup:weathered_copper_shutter": { "next_oxidation_stage": "shutterup:oxidized_copper_shutter" }
+  }
+}

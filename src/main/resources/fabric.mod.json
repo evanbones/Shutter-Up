@@ -20,7 +20,7 @@
         ],
         "fabric-datagen": [
             "com.evandev.shutterup.datagen.ShutterUpDataGenerator"
-        ]
+        ]${everycomp_entrypoint}
     },
     "mixins": [
         "${mod_id}.mixins.json"

@@ -4,16 +4,25 @@ import com.evandev.shutterup.ModRegistry;
 import com.evandev.shutterup.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+//? if >=26.1 {
+/*import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+*///?}
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 //? if <1.21 {
-/*import net.minecraft.world.InteractionHand;
-*///?}
+//import net.minecraft.world.InteractionHand;
+//?}
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+//? if >=26.1 {
+/*import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.redstone.Orientation;
+*///?} else
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -93,6 +102,9 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
     public final BlockSetType type;
 
     public ShutterBlock(BlockSetType type, Properties properties) {
+        //? if >=26.4 {
+        //super(properties.sound(type.blockSoundSet()));
+        //?} else
         super(properties.sound(type.soundType()));
         this.type = type;
         this.registerDefaultState(this.stateDefinition.any()
@@ -195,7 +207,10 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
     public InteractionResult toggleShutter(BlockState state, Level level, BlockPos pos, @Nullable Player player, boolean propagate) {
         boolean willOpen = !state.getValue(OPEN);
         toggleWithConnected(state, level, pos, willOpen, player, propagate);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        //? if >=26.1 {
+        //return InteractionResult.SUCCESS;
+        //?} else
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     public void toggleWithConnected(BlockState state, Level level, BlockPos pos, boolean open, @Nullable Player player, boolean propagate) {
@@ -254,6 +269,15 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
         return calculateBlockedState(state, context.getLevel(), context.getClickedPos());
     }
 
+    //? if >=26.1 {
+    /*@Override
+    protected @NotNull BlockState updateShape(BlockState state, @NotNull LevelReader level, @NotNull ScheduledTickAccess ticks, @NotNull BlockPos currentPos, @NotNull Direction direction, @NotNull BlockPos neighborPos, @NotNull BlockState neighborState, @NotNull RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return calculateBlockedState(state, level, currentPos);
+    }
+    *///?} else {
     @Override
     public @NotNull BlockState updateShape(BlockState state, @NotNull Direction direction, @NotNull BlockState neighborState, @NotNull LevelAccessor level, @NotNull BlockPos currentPos, @NotNull BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
@@ -261,8 +285,9 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
         }
         return calculateBlockedState(state, level, currentPos);
     }
+    //?}
 
-    private BlockState calculateBlockedState(BlockState state, LevelAccessor level, BlockPos pos) {
+    private BlockState calculateBlockedState(BlockState state, BlockGetter level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
         Direction leftDir = facing.getCounterClockWise();
         Direction rightDir = facing.getClockWise();
@@ -329,6 +354,9 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
     private void updateDiagonalNeighbor(Level level, BlockPos targetPos, BlockPos sourcePos) {
         BlockState targetState = level.getBlockState(targetPos);
         if (targetState.getBlock() instanceof ShutterBlock) {
+            //? if >=26.1 {
+            //BlockState newState = targetState.updateShape(level, level, targetPos, Direction.UP, sourcePos, level.getBlockState(sourcePos), level.getRandom());
+            //?} else
             BlockState newState = targetState.updateShape(Direction.UP, level.getBlockState(sourcePos), level, targetPos, sourcePos);
             if (newState != targetState) {
                 level.setBlock(targetPos, newState, 2 | 16);
@@ -344,6 +372,16 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
         super.onPlace(state, level, pos, oldState, isMoving);
     }
 
+    //? if >=26.1 {
+    /*@Override
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
+        updateDiagonalNeighbors(level, pos, state);
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    }
+
+    @Override
+    protected void neighborChanged(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Block neighborBlock, @Nullable Orientation orientation, boolean movedByPiston) {
+    *///?} else {
     @Override
     public void onRemove(BlockState state, @NotNull Level level, @NotNull BlockPos pos, BlockState newState, boolean isMoving) {
         if (!state.is(newState.getBlock())) {
@@ -354,7 +392,8 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public void neighborChanged(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Block neighborBlock, @NotNull BlockPos neighborPos, boolean movedByPiston) {
-        if (!level.isClientSide) {
+    //?}
+        if (!level.isClientSide()) {
             boolean hasSignal = level.hasNeighborSignal(pos);
             if (hasSignal != state.getValue(POWERED)) {
                 BlockState poweredState = state.setValue(POWERED, hasSignal);
@@ -384,6 +423,9 @@ public class ShutterBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public @NotNull FluidState getFluidState(BlockState state) {
+        //? if >=26.4 {
+        //return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
+        //?} else
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 }

@@ -22,5 +22,9 @@
   "block_type.shutterup.shutter": "%s Shutter",
   "itemGroup.shutterup": "Shutter Up",
   "subtitles.block.generic.close": "Shutter closes",
-  "subtitles.block.generic.open": "Shutter opens"
+  "subtitles.block.generic.open": "Shutter opens",
+  "tag.block.shutterup.shutters": "Shutters",
+  "tag.block.shutterup.wooden_shutters": "Wooden Shutters",
+  "tag.item.shutterup.shutters": "Shutters",
+  "tag.item.shutterup.wooden_shutters": "Wooden Shutters"
 }

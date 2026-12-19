@@ -1,0 +1,428 @@
+{
+  "variants": {
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 90
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=false,face=ceiling,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 270
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=false,face=floor,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter"
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open"
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=false,face=wall,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open",
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 90
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=true,face=ceiling,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 270
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=true,face=floor,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "y": 90
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter"
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked"
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "y": 180
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 270
+    },
+    "blocked_left=false,blocked_right=true,face=wall,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_right_blocked",
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 90
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=false,face=ceiling,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 270
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=false,face=floor,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter"
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked"
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=false,face=wall,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_left_blocked",
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 90,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 90
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 90,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=true,face=ceiling,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 90,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 270,
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 270
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 270,
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=true,face=floor,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "x": 270,
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=east,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=east,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "y": 90
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=north,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter"
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=north,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked"
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=south,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=south,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "y": 180
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=west,open=false": {
+      "model": "shutterup:block/oxidized_copper_shutter",
+      "y": 270
+    },
+    "blocked_left=true,blocked_right=true,face=wall,facing=west,open=true": {
+      "model": "shutterup:block/oxidized_copper_shutter_open_both_blocked",
+      "y": 270
+    }
+  }
+}

@@ -5,6 +5,23 @@ import com.evandev.shutterup.Constants;
 import com.evandev.shutterup.ModRegistry;
 import com.evandev.shutterup.block.ShutterBlock;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+//? if >=26.1 {
+/*import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.util.random.WeightedList;
+*///?} else {
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
@@ -16,6 +33,7 @@ import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.data.models.model.TextureSlot;
+//?}
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 
@@ -66,6 +84,9 @@ public class ModModelProvider extends FabricModelProvider {
     private void generateShutter(BlockModelGenerators generator, Block block, String name, ModelTemplate closedTemplate, ModelTemplate openTemplate, ModelTemplate leftBlockedTemplate, ModelTemplate rightBlockedTemplate, ModelTemplate bothBlockedTemplate) {
         String textureName = name.replace("waxed_", "");
         ResourceLocation textureLoc = Constants.id("block/" + textureName);
+        //? if >=26.1 {
+        //TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, new Material(textureLoc));
+        //?} else
         TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, textureLoc);
 
         ResourceLocation closedModel = closedTemplate.create(block, textureMapping, generator.modelOutput);
@@ -74,6 +95,29 @@ public class ModModelProvider extends FabricModelProvider {
         ResourceLocation rightBlockedModel = rightBlockedTemplate.createWithSuffix(block, "_open_right_blocked", textureMapping, generator.modelOutput);
         ResourceLocation bothBlockedModel = bothBlockedTemplate.createWithSuffix(block, "_open_both_blocked", textureMapping, generator.modelOutput);
 
+        //? if >=26.1 {
+        /*generator.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(ShutterBlock.FACE, ShutterBlock.FACING, ShutterBlock.OPEN, ShutterBlock.BLOCKED_LEFT, ShutterBlock.BLOCKED_RIGHT)
+                        .generate((face, dir, open, left, right) -> {
+                            VariantMutator xRot = switch (face) {
+                                case FLOOR -> BlockModelGenerators.X_ROT_270;
+                                case CEILING -> BlockModelGenerators.X_ROT_90;
+                                default -> BlockModelGenerators.NOP;
+                            };
+
+                            VariantMutator yRot = switch (dir) {
+                                case EAST -> BlockModelGenerators.Y_ROT_90;
+                                case SOUTH -> BlockModelGenerators.Y_ROT_180;
+                                case WEST -> BlockModelGenerators.Y_ROT_270;
+                                default -> BlockModelGenerators.NOP;
+                            };
+
+                            ResourceLocation model = shutterModel(open, left, right, closedModel, openModel, leftBlockedModel, rightBlockedModel, bothBlockedModel);
+                            return new MultiVariant(WeightedList.of(new Variant(model))).with(xRot).with(yRot);
+                        })
+        ));
+    }
+    *///?} else {
         generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(
                 PropertyDispatch.properties(ShutterBlock.FACE, ShutterBlock.FACING, ShutterBlock.OPEN, ShutterBlock.BLOCKED_LEFT, ShutterBlock.BLOCKED_RIGHT)
                         .generate((face, dir, open, left, right) -> {
@@ -90,18 +134,7 @@ public class ModModelProvider extends FabricModelProvider {
                                 default -> VariantProperties.Rotation.R0;
                             };
 
-                            ResourceLocation model;
-                            if (!open) {
-                                model = closedModel;
-                            } else if (left && right) {
-                                model = bothBlockedModel;
-                            } else if (left) {
-                                model = leftBlockedModel;
-                            } else if (right) {
-                                model = rightBlockedModel;
-                            } else {
-                                model = openModel;
-                            }
+                            ResourceLocation model = shutterModel(open, left, right, closedModel, openModel, leftBlockedModel, rightBlockedModel, bothBlockedModel);
 
                             return Variant.variant()
                                     .with(VariantProperties.MODEL, model)
@@ -109,6 +142,15 @@ public class ModModelProvider extends FabricModelProvider {
                                     .with(VariantProperties.Y_ROT, yRot);
                         })
         ));
+    }
+    //?}
+
+    private static ResourceLocation shutterModel(boolean open, boolean left, boolean right, ResourceLocation closed, ResourceLocation opened, ResourceLocation leftBlocked, ResourceLocation rightBlocked, ResourceLocation bothBlocked) {
+        if (!open) return closed;
+        if (left && right) return bothBlocked;
+        if (left) return leftBlocked;
+        if (right) return rightBlocked;
+        return opened;
     }
 
     @Override
@@ -119,8 +161,14 @@ public class ModModelProvider extends FabricModelProvider {
 
             ResourceLocation parent = Constants.location("minecraft", "item/generated");
 
+            //? if >=26.1 {
+            /*ResourceLocation model = new ModelTemplate(Optional.of(parent), Optional.empty(), TextureSlot.LAYER0)
+                    .create(ModelLocationUtils.getModelLocation(itemSupplier.get()), TextureMapping.layer0(new Material(itemTexture)), generator.modelOutput);
+            generator.itemModelOutput.accept(itemSupplier.get(), ItemModelUtils.plainModel(model));
+            *///?} else {
             new ModelTemplate(Optional.of(parent), Optional.empty(), TextureSlot.LAYER0)
                     .create(ModelLocationUtils.getModelLocation(itemSupplier.get()), TextureMapping.layer0(itemTexture), generator.output);
+            //?}
         });
     }
 }

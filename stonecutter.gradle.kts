@@ -11,6 +11,24 @@ stonecutter parameters {
     val loader = node.metadata.project.substringAfterLast('-')
     constants.match(loader, "fabric", "forge", "neoforge")
     constants["forgelike"] = loader != "fabric"
+    constants["everycomp"] = eval(node.metadata.version, "<26.2")
+
+    fun rename(from: String, to: String) = listOf("\\b$from\\b", to, "\\b$to\\b", from)
+    replacements {
+        regex(eval(node.metadata.version, ">=26.1")) {
+            for ((a, b) in listOf(
+                "ResourceLocation" to "Identifier",
+                "FabricDataOutput" to "FabricPackOutput",
+                "FabricTagProvider" to "FabricTagsProvider",
+                "BlockTagProvider" to "BlockTagsProvider",
+                "ItemTagProvider" to "ItemTagsProvider",
+                "FabricBlockLootTableProvider" to "FabricBlockLootSubProvider",
+            )) {
+                val (p1, r1, p2, r2) = rename(a, b)
+                replace(p1, r1, p2, r2)
+            }
+        }
+    }
 }
 
 stonecutter tasks {

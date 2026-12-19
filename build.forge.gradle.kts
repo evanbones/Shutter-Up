@@ -56,11 +56,9 @@ legacyForge {
 dependencies {
     compileOnly("org.jetbrains:annotations:26.0.2-1")
 
-    // Every Compat
-    modImplementation("maven.modrinth:moonlight:${prop("deps.moonlight")}-forge")
-    modImplementation("maven.modrinth:every-compat:${prop("deps.every_compat")}-forge")
+    modImplementation("maven.modrinth:moonlight:${prop("deps.moonlight")}")
+    modImplementation("maven.modrinth:every-compat:${prop("deps.every_compat")}")
 
-    // EMI
     modRuntimeOnly("dev.emi:emi-forge:${prop("deps.emi")}")
 }
 
@@ -92,6 +90,7 @@ tasks {
             "credits" to prop("mod.credits"),
             "java_version" to javaVer,
             "pack_format" to prop("mod.pack_format"),
+            "pack_min_format" to (project.findProperty("mod.pack_min_format") ?: prop("mod.pack_format")),
         )
         inputs.properties(props)
 

@@ -5,7 +5,9 @@ plugins {
 }
 
 val minecraft = stonecutter.current.version
+val mcVersion = prop("deps.minecraft")
 val loader = "fabric"
+val unobfuscated = loomx.isUnobfuscated
 
 fun prop(name: String) = project.property(name) as String
 
@@ -27,12 +29,17 @@ repositories {
         forRepository { maven("https://api.modrinth.com/maven") { name = "Modrinth" } }
         filter { includeGroup("maven.modrinth") }
     }
+    exclusiveContent {
+        forRepository { maven("https://registry.somethingcatchy.net/repository/maven-public/") { name = "MehVahdJukaar" } }
+        filter { includeGroup("net.mehvahdjukaar") }
+    }
     maven("https://maven.terraformersmc.com/") { name = "TerraformersMC" }
+    maven("https://maven.cassian.cc/") { name = "Cassian's Maven" }
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:$minecraft")
-    mappings(loom.layered {
+    minecraft("com.mojang:minecraft:$mcVersion")
+    if (!unobfuscated) mappings(loom.layered {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-$minecraft:${prop("deps.parchment")}@zip")
     })
@@ -40,12 +47,14 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${prop("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${prop("deps.fabric_api")}")
 
-    // Every Compat
-    modImplementation("maven.modrinth:moonlight:${prop("deps.moonlight")}-fabric")
-    modImplementation("maven.modrinth:every-compat:${prop("deps.every_compat")}-fabric")
+    if (hasProperty("deps.every_compat")) {
+        modImplementation("maven.modrinth:moonlight:${prop("deps.moonlight")}")
+        modImplementation("maven.modrinth:every-compat:${prop("deps.every_compat")}")
+        if (hasProperty("deps.codecui")) modLocalRuntime("net.mehvahdjukaar:codecui-fabric:${prop("deps.codecui")}")
+    }
 
-    // EMI
-    modLocalRuntime("dev.emi:emi-fabric:${prop("deps.emi")}")
+    if (hasProperty("deps.emi")) modLocalRuntime("dev.emi:emi-fabric:${prop("deps.emi")}")
+    if (hasProperty("deps.rrv")) modLocalRuntime("cc.cassian.rrv:reliable-recipe-viewer-fabric:${prop("deps.rrv")}")
 
     compileOnly("org.jetbrains:annotations:26.0.2-1")
 }
@@ -95,6 +104,9 @@ tasks {
             "credits" to prop("mod.credits"),
             "java_version" to javaVer,
             "pack_format" to prop("mod.pack_format"),
+            "pack_min_format" to (project.findProperty("mod.pack_min_format") ?: prop("mod.pack_format")),
+            "everycomp_entrypoint" to if (project.hasProperty("deps.every_compat") && stonecutter.eval(minecraft, ">=26.1"))
+                ",\n        \"everycomp\": [\"com.evandev.shutterup.compat.ShutterUpEveryCompatPlugin\"]" else "",
         )
         inputs.properties(props)
 
@@ -119,7 +131,7 @@ tasks {
             "Implementation-Title" to loader,
             "Implementation-Version" to archiveVersion,
             "Implementation-Vendor" to prop("mod.author"),
-            "Built-On-Minecraft" to minecraft,
+            "Built-On-Minecraft" to mcVersion,
         )
     }
 
@@ -154,7 +166,7 @@ publishMods {
     curseforge {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
         projectId = prop("publish.curseforge")
-        minecraftVersions.add(minecraft)
+        minecraftVersions.add(mcVersion)
         client = true
         server = true
 
@@ -165,7 +177,7 @@ publishMods {
     modrinth {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = prop("publish.modrinth")
-        minecraftVersions.add(minecraft)
+        minecraftVersions.add(mcVersion)
 
         optional("every-compat")
         optional("vanillabackport")

@@ -34,6 +34,11 @@ public class ModLangProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.block.generic.open", "Shutter opens");
         translationBuilder.add("subtitles.block.generic.close", "Shutter closes");
 
+        for (String type : new String[]{"block", "item"}) {
+            translationBuilder.add("tag." + type + ".shutterup.shutters", "Shutters");
+            translationBuilder.add("tag." + type + ".shutterup.wooden_shutters", "Wooden Shutters");
+        }
+
         ModRegistry.BLOCKS.forEach((name, blockSupplier) -> {
             String readableName = name.replace('_', ' ');
             readableName = Pattern.compile("\\b([a-z])").matcher(readableName)

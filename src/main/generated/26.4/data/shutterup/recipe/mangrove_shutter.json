@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:mangrove_planks"
+  },
+  "pattern": [
+    "P P",
+    "P P"
+  ],
+  "result": {
+    "count": 4,
+    "id": "shutterup:mangrove_shutter"
+  }
+}

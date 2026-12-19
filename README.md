@@ -33,7 +33,8 @@ The mod includes shutters for the following vanilla wood types by default:
 * Cherry
 * Bamboo
 * Crimson & Warped
-* Pale Oak (Requires [Vanilla Backport](https://modrinth.com/mod/vanillabackport))
+* Pale Oak (on 1.20.1/1.21.1, requires [Vanilla Backport](https://modrinth.com/mod/vanillabackport))
+* Poplar (26.3+; on 1.20.1/1.21.1, requires [Vanilla Backport](https://modrinth.com/mod/vanillabackport))
 
 ## License
 
